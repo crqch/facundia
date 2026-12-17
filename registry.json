@@ -1,0 +1,947 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry.json",
+  "name": "facundia",
+  "homepage": "https://github.com/crqch/facundia",
+  "items": [
+    {
+      "name": "facundia",
+      "type": "registry:ui",
+      "title": "Facundia core",
+      "description": "Shared styles, tokens, context, engine and popup primitives for Facundia components. Importing it also loads styles.css.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/ui/styles.css",
+          "type": "registry:file",
+          "target": "facundia/styles.css"
+        },
+        {
+          "path": "src/lib/ui/Layer.svelte",
+          "type": "registry:file",
+          "target": "facundia/Layer.svelte"
+        },
+        {
+          "path": "src/lib/ui/Swap.svelte",
+          "type": "registry:file",
+          "target": "facundia/Swap.svelte"
+        },
+        {
+          "path": "src/lib/ui/Reveal.svelte",
+          "type": "registry:file",
+          "target": "facundia/Reveal.svelte"
+        },
+        {
+          "path": "src/lib/ui/Lens.svelte",
+          "type": "registry:file",
+          "target": "facundia/Lens.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupAnchor.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupAnchor.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupSurface.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupSurface.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupText.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupText.svelte"
+        },
+        {
+          "path": "src/lib/ui/engine.ts",
+          "type": "registry:file",
+          "target": "facundia/engine.ts"
+        },
+        {
+          "path": "src/lib/ui/follow.ts",
+          "type": "registry:file",
+          "target": "facundia/follow.ts"
+        },
+        {
+          "path": "src/lib/ui/gather.ts",
+          "type": "registry:file",
+          "target": "facundia/gather.ts"
+        },
+        {
+          "path": "src/lib/ui/button-group-context.ts",
+          "type": "registry:file",
+          "target": "facundia/button-group-context.ts"
+        },
+        {
+          "path": "src/lib/ui/dialog-context.ts",
+          "type": "registry:file",
+          "target": "facundia/dialog-context.ts"
+        },
+        {
+          "path": "src/lib/ui/popover-context.ts",
+          "type": "registry:file",
+          "target": "facundia/popover-context.ts"
+        },
+        {
+          "path": "src/lib/ui/popup-context.svelte.ts",
+          "type": "registry:file",
+          "target": "facundia/popup-context.svelte.ts"
+        },
+        {
+          "path": "src/lib/ui/toast-store.svelte.ts",
+          "type": "registry:file",
+          "target": "facundia/toast-store.svelte.ts"
+        },
+        {
+          "path": "src/lib/ui/date-reel-model.ts",
+          "type": "registry:file",
+          "target": "facundia/date-reel-model.ts"
+        },
+        {
+          "path": "src/lib/ui/controls/shared.ts",
+          "type": "registry:file",
+          "target": "facundia/controls/shared.ts"
+        },
+        {
+          "path": "registry/wrappers/core.ts",
+          "type": "registry:file",
+          "target": "facundia/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Solid tonal button with state-layer hover, press scale and optional async pending state.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Button.svelte",
+          "type": "registry:file",
+          "target": "facundia/Button.svelte"
+        },
+        {
+          "path": "registry/wrappers/button.ts",
+          "type": "registry:file",
+          "target": "facundia/button/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "One async action with quick label and icon transitions between idle, pending, success and error.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/ActionButton.svelte",
+          "type": "registry:file",
+          "target": "facundia/ActionButton.svelte"
+        },
+        {
+          "path": "registry/wrappers/action-button.ts",
+          "type": "registry:file",
+          "target": "facundia/action-button/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Segmented control whose selection pill glides between tabs; supports click, keyboard and drag-scrubbing.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Tabs.svelte",
+          "type": "registry:file",
+          "target": "facundia/Tabs.svelte"
+        },
+        {
+          "path": "registry/wrappers/tabs.ts",
+          "type": "registry:file",
+          "target": "facundia/tabs/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small static tonal pill with a word and a dot.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Badge.svelte",
+          "type": "registry:file",
+          "target": "facundia/Badge.svelte"
+        },
+        {
+          "path": "registry/wrappers/badge.ts",
+          "type": "registry:file",
+          "target": "facundia/badge/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "Drag or keyboard slide-to-confirm control with a quiet idle-label glint and drawn check.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/SlideToConfirm.svelte",
+          "type": "registry:file",
+          "target": "facundia/SlideToConfirm.svelte"
+        },
+        {
+          "path": "registry/wrappers/slide-to-confirm.ts",
+          "type": "registry:file",
+          "target": "facundia/slide-to-confirm/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Elevated card with a restrained frosted surface, hairline border and gentle shadow.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Card.svelte",
+          "type": "registry:file",
+          "target": "facundia/Card.svelte"
+        },
+        {
+          "path": "registry/wrappers/card.ts",
+          "type": "registry:file",
+          "target": "facundia/card/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Native range input with a solid filled track and a circular thumb that tracks the pointer 1:1.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/controls/RangeSlider.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/RangeSlider.svelte"
+        },
+        {
+          "path": "registry/wrappers/range-slider.ts",
+          "type": "registry:file",
+          "target": "facundia/range-slider/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off toggle with a tonal track and a knob that stretches slightly on press.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/controls/Switch.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/Switch.svelte"
+        },
+        {
+          "path": "registry/wrappers/switch.ts",
+          "type": "registry:file",
+          "target": "facundia/switch/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox with a solid accent fill and a white check mark that draws itself in.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/controls/Checkbox.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/Checkbox.svelte"
+        },
+        {
+          "path": "registry/wrappers/checkbox.ts",
+          "type": "registry:file",
+          "target": "facundia/checkbox/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select with a frosted listbox; click it or press the trigger and drag down to an option.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Select.svelte",
+          "type": "registry:file",
+          "target": "facundia/Select.svelte"
+        },
+        {
+          "path": "registry/wrappers/select.ts",
+          "type": "registry:file",
+          "target": "facundia/select/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Compact segmented toolbar with roving tabindex and icon tooltips that never shift layout.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/ButtonGroup.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroup.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupItem.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupItem.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupSeparator.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupSeparator.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupText.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupText.svelte"
+        },
+        {
+          "path": "registry/wrappers/button-group.ts",
+          "type": "registry:file",
+          "target": "facundia/button-group/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Action menu with shortcuts, separators and destructive states on a frosted popup surface.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/DropdownMenu.svelte",
+          "type": "registry:file",
+          "target": "facundia/DropdownMenu.svelte"
+        },
+        {
+          "path": "registry/wrappers/dropdown-menu.ts",
+          "type": "registry:file",
+          "target": "facundia/dropdown-menu/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small frosted surface anchored to its trigger with origin-aware scale/fade motion.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Popover.svelte",
+          "type": "registry:file",
+          "target": "facundia/Popover.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopoverClose.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopoverClose.svelte"
+        },
+        {
+          "path": "registry/wrappers/popover.ts",
+          "type": "registry:file",
+          "target": "facundia/popover/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Action menu with shortcuts, separators and destructive states; popup or standalone.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Menu.svelte",
+          "type": "registry:file",
+          "target": "facundia/Menu.svelte"
+        },
+        {
+          "path": "registry/wrappers/menu.ts",
+          "type": "registry:file",
+          "target": "facundia/menu/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "type": "registry:ui",
+      "title": "Search",
+      "description": "Search combobox with optional layer buttons and a frosted result panel.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Search.svelte",
+          "type": "registry:file",
+          "target": "facundia/Search.svelte"
+        },
+        {
+          "path": "registry/wrappers/search.ts",
+          "type": "registry:file",
+          "target": "facundia/search/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Flat text field with clear button and inline error message.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Input.svelte",
+          "type": "registry:file",
+          "target": "facundia/Input.svelte"
+        },
+        {
+          "path": "registry/wrappers/input.ts",
+          "type": "registry:file",
+          "target": "facundia/input/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal/alertdialog pane on a frosted surface with focus trapping and return.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Dialog.svelte",
+          "type": "registry:file",
+          "target": "facundia/Dialog.svelte"
+        },
+        {
+          "path": "src/lib/ui/DialogClose.svelte",
+          "type": "registry:file",
+          "target": "facundia/DialogClose.svelte"
+        },
+        {
+          "path": "registry/wrappers/dialog.ts",
+          "type": "registry:file",
+          "target": "facundia/dialog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible rows with a 200 ms grid height transition and rotating chevron.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Accordion.svelte",
+          "type": "registry:file",
+          "target": "facundia/Accordion.svelte"
+        },
+        {
+          "path": "registry/wrappers/accordion.ts",
+          "type": "registry:file",
+          "target": "facundia/accordion/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Frosted toast stack and toast helper with action, cancel and promise toasts.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Toaster.svelte",
+          "type": "registry:file",
+          "target": "facundia/Toaster.svelte"
+        },
+        {
+          "path": "registry/wrappers/toast.ts",
+          "type": "registry:file",
+          "target": "facundia/toast/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "date-reel",
+      "type": "registry:ui",
+      "title": "Date Reel",
+      "description": "Date and time scroll-wheel picker with typing, keyboard and form support.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/DateReel.svelte",
+          "type": "registry:file",
+          "target": "facundia/DateReel.svelte"
+        },
+        {
+          "path": "registry/wrappers/date-reel.ts",
+          "type": "registry:file",
+          "target": "facundia/date-reel/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Drag carousel with a 260 ms ease-out slide, soft edge fades and keyboard dots.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Carousel.svelte",
+          "type": "registry:file",
+          "target": "facundia/Carousel.svelte"
+        },
+        {
+          "path": "registry/wrappers/carousel.ts",
+          "type": "registry:file",
+          "target": "facundia/carousel/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "counter",
+      "type": "registry:ui",
+      "title": "Counter",
+      "description": "Formatted number with tabular figures and a 180 ms settle on value change.",
+      "registryDependencies": [
+        "local:facundia"
+      ],
+      "files": [
+        {
+          "path": "src/lib/ui/Counter.svelte",
+          "type": "registry:file",
+          "target": "facundia/Counter.svelte"
+        },
+        {
+          "path": "registry/wrappers/counter.ts",
+          "type": "registry:file",
+          "target": "facundia/counter/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "facundia-all",
+      "type": "registry:ui",
+      "title": "Facundia (complete)",
+      "description": "Every Facundia component plus shared styles and helpers in one install, under $lib/components/ui/facundia.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/ui/styles.css",
+          "type": "registry:file",
+          "target": "facundia/styles.css"
+        },
+        {
+          "path": "src/lib/ui/Layer.svelte",
+          "type": "registry:file",
+          "target": "facundia/Layer.svelte"
+        },
+        {
+          "path": "src/lib/ui/Swap.svelte",
+          "type": "registry:file",
+          "target": "facundia/Swap.svelte"
+        },
+        {
+          "path": "src/lib/ui/Reveal.svelte",
+          "type": "registry:file",
+          "target": "facundia/Reveal.svelte"
+        },
+        {
+          "path": "src/lib/ui/Lens.svelte",
+          "type": "registry:file",
+          "target": "facundia/Lens.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupAnchor.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupAnchor.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupSurface.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupSurface.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopupText.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopupText.svelte"
+        },
+        {
+          "path": "src/lib/ui/engine.ts",
+          "type": "registry:file",
+          "target": "facundia/engine.ts"
+        },
+        {
+          "path": "src/lib/ui/follow.ts",
+          "type": "registry:file",
+          "target": "facundia/follow.ts"
+        },
+        {
+          "path": "src/lib/ui/gather.ts",
+          "type": "registry:file",
+          "target": "facundia/gather.ts"
+        },
+        {
+          "path": "src/lib/ui/button-group-context.ts",
+          "type": "registry:file",
+          "target": "facundia/button-group-context.ts"
+        },
+        {
+          "path": "src/lib/ui/dialog-context.ts",
+          "type": "registry:file",
+          "target": "facundia/dialog-context.ts"
+        },
+        {
+          "path": "src/lib/ui/popover-context.ts",
+          "type": "registry:file",
+          "target": "facundia/popover-context.ts"
+        },
+        {
+          "path": "src/lib/ui/popup-context.svelte.ts",
+          "type": "registry:file",
+          "target": "facundia/popup-context.svelte.ts"
+        },
+        {
+          "path": "src/lib/ui/toast-store.svelte.ts",
+          "type": "registry:file",
+          "target": "facundia/toast-store.svelte.ts"
+        },
+        {
+          "path": "src/lib/ui/date-reel-model.ts",
+          "type": "registry:file",
+          "target": "facundia/date-reel-model.ts"
+        },
+        {
+          "path": "src/lib/ui/controls/shared.ts",
+          "type": "registry:file",
+          "target": "facundia/controls/shared.ts"
+        },
+        {
+          "path": "registry/wrappers/core.ts",
+          "type": "registry:file",
+          "target": "facundia/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Button.svelte",
+          "type": "registry:file",
+          "target": "facundia/Button.svelte"
+        },
+        {
+          "path": "registry/wrappers/button.ts",
+          "type": "registry:file",
+          "target": "facundia/button/index.ts"
+        },
+        {
+          "path": "src/lib/ui/ActionButton.svelte",
+          "type": "registry:file",
+          "target": "facundia/ActionButton.svelte"
+        },
+        {
+          "path": "registry/wrappers/action-button.ts",
+          "type": "registry:file",
+          "target": "facundia/action-button/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Tabs.svelte",
+          "type": "registry:file",
+          "target": "facundia/Tabs.svelte"
+        },
+        {
+          "path": "registry/wrappers/tabs.ts",
+          "type": "registry:file",
+          "target": "facundia/tabs/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Badge.svelte",
+          "type": "registry:file",
+          "target": "facundia/Badge.svelte"
+        },
+        {
+          "path": "registry/wrappers/badge.ts",
+          "type": "registry:file",
+          "target": "facundia/badge/index.ts"
+        },
+        {
+          "path": "src/lib/ui/SlideToConfirm.svelte",
+          "type": "registry:file",
+          "target": "facundia/SlideToConfirm.svelte"
+        },
+        {
+          "path": "registry/wrappers/slide-to-confirm.ts",
+          "type": "registry:file",
+          "target": "facundia/slide-to-confirm/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Card.svelte",
+          "type": "registry:file",
+          "target": "facundia/Card.svelte"
+        },
+        {
+          "path": "registry/wrappers/card.ts",
+          "type": "registry:file",
+          "target": "facundia/card/index.ts"
+        },
+        {
+          "path": "src/lib/ui/controls/RangeSlider.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/RangeSlider.svelte"
+        },
+        {
+          "path": "registry/wrappers/range-slider.ts",
+          "type": "registry:file",
+          "target": "facundia/range-slider/index.ts"
+        },
+        {
+          "path": "src/lib/ui/controls/Switch.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/Switch.svelte"
+        },
+        {
+          "path": "registry/wrappers/switch.ts",
+          "type": "registry:file",
+          "target": "facundia/switch/index.ts"
+        },
+        {
+          "path": "src/lib/ui/controls/Checkbox.svelte",
+          "type": "registry:file",
+          "target": "facundia/controls/Checkbox.svelte"
+        },
+        {
+          "path": "registry/wrappers/checkbox.ts",
+          "type": "registry:file",
+          "target": "facundia/checkbox/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Select.svelte",
+          "type": "registry:file",
+          "target": "facundia/Select.svelte"
+        },
+        {
+          "path": "registry/wrappers/select.ts",
+          "type": "registry:file",
+          "target": "facundia/select/index.ts"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroup.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroup.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupItem.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupItem.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupSeparator.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupSeparator.svelte"
+        },
+        {
+          "path": "src/lib/ui/ButtonGroupText.svelte",
+          "type": "registry:file",
+          "target": "facundia/ButtonGroupText.svelte"
+        },
+        {
+          "path": "registry/wrappers/button-group.ts",
+          "type": "registry:file",
+          "target": "facundia/button-group/index.ts"
+        },
+        {
+          "path": "src/lib/ui/DropdownMenu.svelte",
+          "type": "registry:file",
+          "target": "facundia/DropdownMenu.svelte"
+        },
+        {
+          "path": "registry/wrappers/dropdown-menu.ts",
+          "type": "registry:file",
+          "target": "facundia/dropdown-menu/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Popover.svelte",
+          "type": "registry:file",
+          "target": "facundia/Popover.svelte"
+        },
+        {
+          "path": "src/lib/ui/PopoverClose.svelte",
+          "type": "registry:file",
+          "target": "facundia/PopoverClose.svelte"
+        },
+        {
+          "path": "registry/wrappers/popover.ts",
+          "type": "registry:file",
+          "target": "facundia/popover/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Menu.svelte",
+          "type": "registry:file",
+          "target": "facundia/Menu.svelte"
+        },
+        {
+          "path": "registry/wrappers/menu.ts",
+          "type": "registry:file",
+          "target": "facundia/menu/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Search.svelte",
+          "type": "registry:file",
+          "target": "facundia/Search.svelte"
+        },
+        {
+          "path": "registry/wrappers/search.ts",
+          "type": "registry:file",
+          "target": "facundia/search/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Input.svelte",
+          "type": "registry:file",
+          "target": "facundia/Input.svelte"
+        },
+        {
+          "path": "registry/wrappers/input.ts",
+          "type": "registry:file",
+          "target": "facundia/input/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Dialog.svelte",
+          "type": "registry:file",
+          "target": "facundia/Dialog.svelte"
+        },
+        {
+          "path": "src/lib/ui/DialogClose.svelte",
+          "type": "registry:file",
+          "target": "facundia/DialogClose.svelte"
+        },
+        {
+          "path": "registry/wrappers/dialog.ts",
+          "type": "registry:file",
+          "target": "facundia/dialog/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Accordion.svelte",
+          "type": "registry:file",
+          "target": "facundia/Accordion.svelte"
+        },
+        {
+          "path": "registry/wrappers/accordion.ts",
+          "type": "registry:file",
+          "target": "facundia/accordion/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Toaster.svelte",
+          "type": "registry:file",
+          "target": "facundia/Toaster.svelte"
+        },
+        {
+          "path": "registry/wrappers/toast.ts",
+          "type": "registry:file",
+          "target": "facundia/toast/index.ts"
+        },
+        {
+          "path": "src/lib/ui/DateReel.svelte",
+          "type": "registry:file",
+          "target": "facundia/DateReel.svelte"
+        },
+        {
+          "path": "registry/wrappers/date-reel.ts",
+          "type": "registry:file",
+          "target": "facundia/date-reel/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Carousel.svelte",
+          "type": "registry:file",
+          "target": "facundia/Carousel.svelte"
+        },
+        {
+          "path": "registry/wrappers/carousel.ts",
+          "type": "registry:file",
+          "target": "facundia/carousel/index.ts"
+        },
+        {
+          "path": "src/lib/ui/Counter.svelte",
+          "type": "registry:file",
+          "target": "facundia/Counter.svelte"
+        },
+        {
+          "path": "registry/wrappers/counter.ts",
+          "type": "registry:file",
+          "target": "facundia/counter/index.ts"
+        }
+      ]
+    }
+  ]
+}
