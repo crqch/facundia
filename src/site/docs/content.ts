@@ -318,13 +318,13 @@ only through props and CSS classes.`,
         title: 'Every prop, side by side',
       },
       p(
-        'One row per prop: `material` (`tinted` keeps your own background), `tint` across five accepted values with no visual effect, the four `size` steps, and `icon` with `iconPosition`. Buttons stay in place: hover and press use a state layer and a subtle 0.97 scale.',
+        'One row per visible prop: `material` (`tinted` keeps your own background), the four `size` steps, and `icon` with `iconPosition`. Buttons stay in place: hover and press use a state layer and a subtle 0.97 scale.',
       ),
       p(
         'Any background or border you pass with `style` or a class stays on the host, so brand colours work without extra props.',
       ),
       p(
-        '`tint`, `pull` and `tempo` are accepted for API compatibility and have no visual effect.',
+        '`tint`, `pull` and `tempo` are accepted for API compatibility and have no visual effect, so they are left out of the demo.',
       ),
       h('API reference'),
       {

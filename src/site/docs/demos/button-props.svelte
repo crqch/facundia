@@ -1,8 +1,6 @@
 <script lang="ts">
   import { Button } from '../../../lib/index'
   import Icon from '../Icon.svelte'
-
-  const tints = [0, 0.25, 0.5, 0.75, 1]
 </script>
 
 <div class="demo">
@@ -11,15 +9,6 @@
     <div class="buttons">
       <Button>Clear</Button>
       <Button material="tinted" style="background: #006ad6; color: #fff">Save</Button>
-    </div>
-  </div>
-
-  <div class="row">
-    <code>tint</code>
-    <div class="buttons">
-      {#each tints as tint}
-        <Button size="sm" tint={tint}>{tint}</Button>
-      {/each}
     </div>
   </div>
 
