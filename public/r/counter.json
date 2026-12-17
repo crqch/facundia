@@ -1,0 +1,22 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "counter",
+	"title": "Counter",
+	"type": "registry:ui",
+	"description": "Formatted number with tabular figures and a 180 ms settle on value change.",
+	"registryDependencies": [
+		"./facundia.json"
+	],
+	"files": [
+		{
+			"content": "<script module lang=\"ts\">\nexport const REEL = {\n  stepDur: 130,\n  stagger: 90,\n  ease: [0.35, -0.02, 0.43, 1] as const,\n  sideScale: 0.7,\n  sideOffset: 0.52,\n  sideOpacity: 0.17,\n  centerScale: 0.9,\n  centerBlur: 0.042,\n  anticDur: 100,\n  anticScale: 0.94,\n  anticLift: 0.125,\n  landDur: 740,\n  landPeak: 1.03,\n} as const\n</script>\n\n<script lang=\"ts\">\n// Counter — displays a formatted number with tabular figures. Value changes fade and\n// settle in over 180 ms; no rolling drums, blur, scale bounces or frame loops.\n\nexport type CounterProps = {\n  value: number\n  follow?: boolean\n  locales?: Intl.LocalesArgument\n  format?: Intl.NumberFormatOptions\n  class?: string\n}\n\nlet { value, follow, locales, format, class: className = '' }: CounterProps = $props()\nvoid follow\nconst text = $derived(new Intl.NumberFormat(locales, format).format(value))\n</script>\n\n<span class={`lg-counter ${className}`} style=\"font-variant-numeric:tabular-nums;white-space:nowrap\">\n  {#key text}\n    <span class=\"lg-counter__value\">{text}</span>\n  {/key}\n</span>\n\n<style>\n  .lg-counter {\n    display: inline-block;\n  }\n  .lg-counter__value {\n    display: inline-block;\n    animation: counter-in 180ms var(--ui-ease, cubic-bezier(0.23, 1, 0.32, 1)) both;\n  }\n  @keyframes counter-in {\n    from {\n      opacity: 0;\n      transform: translateY(5px);\n    }\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .lg-counter__value {\n      animation-name: counter-fade;\n      animation-duration: 120ms;\n    }\n    @keyframes counter-fade {\n      from {\n        opacity: 0;\n      }\n    }\n  }\n</style>\n",
+			"type": "registry:file",
+			"target": "facundia/Counter.svelte"
+		},
+		{
+			"content": "import '../styles.css'\n\nexport {\n  default as Counter,\n  REEL,\n  type CounterProps,\n} from '../Counter.svelte'\n",
+			"type": "registry:file",
+			"target": "facundia/counter/index.ts"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "button",
+	"title": "Button",
+	"type": "registry:ui",
+	"description": "Solid tonal button with state-layer hover, press scale and optional async pending state.",
+	"registryDependencies": [
+		"./facundia.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n// Button — a solid, tonal button with a Material-style state layer, a subtle 0.97 press\n// scale and optional async pending state. No swell, stretch, drag or glass morph.\n// API-compatible with crqch/liquid-glass-sv (MIT).\n//\n//   <Button>Get started</Button>\n//   <Button material=\"tinted\" class=\"bg-sky-500 text-white\">Save</Button>\n//   <Button href=\"/docs\">Read the docs</Button>\n\nimport type { Snippet } from 'svelte'\nimport Layer, { type LayerMaterial } from './Layer.svelte'\nimport Swap from './Swap.svelte'\n\nexport type ButtonSize = 'sm' | 'md' | 'lg' | 'xl'\n\nexport type ButtonProps = {\n  children?: Snippet\n  /** `'clear'` uses the default tonal surface and its state layers; `'tinted'` keeps your own background colour. */\n  material?: LayerMaterial\n  size?: ButtonSize\n  /** An icon element, e.g. a snippet with an SVG. */\n  icon?: Snippet\n  iconPosition?: 'start' | 'end'\n  /** Kept for API compatibility; ignored. */\n  tint?: number\n  /** Kept for API compatibility; buttons always stay in place. */\n  pull?: boolean\n  /** Kept for API compatibility; ignored. */\n  tempo?: 'default' | 'quick'\n  /** Render a link instead of a button. */\n  href?: string\n  disabled?: boolean\n  type?: 'button' | 'submit' | 'reset'\n  class?: string\n  /** Return a promise to stay pending (and announced) until it settles. */\n  onclick?: (event: MouseEvent) => unknown\n  [key: string]: unknown\n}\n\nlet {\n  children,\n  material = 'clear',\n  size = 'md',\n  icon,\n  iconPosition = 'end',\n  tint,\n  pull = true,\n  tempo,\n  href,\n  disabled = false,\n  type = 'button',\n  class: className = '',\n  onclick,\n  ...rest\n}: ButtonProps = $props()\n\nlet pending = $state(false)\nconst hasOwnCorners = $derived(/(^|\\s)!?rounded-/.test(className))\nconst classes = $derived(\n  `lg-btn ${hasOwnCorners ? '' : 'lg-btn--pill'} ${material === 'clear' ? 'lg-glass-fallback' : ''} ${className}`,\n)\n\nasync function handleClick(event: MouseEvent) {\n  if (pending || disabled) {\n    event.preventDefault()\n    return\n  }\n  const result = onclick?.(event)\n  if (result && typeof (result as Promise<unknown>).then === 'function') {\n    pending = true\n    try {\n      await result\n    } finally {\n      pending = false\n    }\n  }\n}\n</script>\n\n{#snippet content()}\n  <Layer {material} {tint} {pull} />\n  {#if icon && iconPosition === 'start'}\n    <span class=\"lg-icon\"><Swap>{@render icon()}</Swap></span>\n  {/if}\n  <Swap>{@render children?.()}</Swap>\n  {#if icon && iconPosition === 'end'}\n    <span class=\"lg-icon\"><Swap>{@render icon()}</Swap></span>\n  {/if}\n{/snippet}\n\n{#if href}\n  <a\n    data-glass-host=\"\"\n    data-material={material}\n    data-size={size}\n    data-glass-tempo={tempo}\n    {href}\n    class={classes}\n    aria-disabled={disabled || pending || undefined}\n    aria-busy={pending || undefined}\n    onclick={handleClick}\n    {...rest}\n  >\n    {@render content()}\n  </a>\n{:else}\n  <button\n    data-glass-host=\"\"\n    data-material={material}\n    data-size={size}\n    data-glass-tempo={tempo}\n    {type}\n    {disabled}\n    class={classes}\n    aria-disabled={pending || undefined}\n    aria-busy={pending || undefined}\n    onclick={handleClick}\n    {...rest}\n  >\n    {@render content()}\n  </button>\n{/if}\n",
+			"type": "registry:file",
+			"target": "facundia/Button.svelte"
+		},
+		{
+			"content": "import '../styles.css'\n\nexport {\n  default as Button,\n  type ButtonProps,\n  type ButtonSize,\n} from '../Button.svelte'\n",
+			"type": "registry:file",
+			"target": "facundia/button/index.ts"
+		}
+	]
+}

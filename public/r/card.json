@@ -1,0 +1,22 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "card",
+	"title": "Card",
+	"type": "registry:ui",
+	"description": "Elevated card with a restrained frosted surface, hairline border and gentle shadow.",
+	"registryDependencies": [
+		"./facundia.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n// Card — an elevated card with a restrained frosted surface and a hairline border.\n// Where `backdrop-filter` is unavailable, or transparency is reduced, it renders a solid fill.\n// API-compatible with crqch/liquid-glass-sv (MIT).\n\nimport type { Snippet } from 'svelte'\nimport Layer, { type LayerMaterial, type LayerOptics } from './Layer.svelte'\n\nexport type CardProps = {\n  children?: Snippet\n  /** `'clear'` uses the frosted material; `'tinted'` keeps the card's own background colour. */\n  material?: LayerMaterial\n  /** Kept for API compatibility; ignored. */\n  tint?: number\n  /** Kept for API compatibility; ignored. */\n  blur?: number\n  /** Kept for API compatibility; ignored. */\n  live?: boolean\n  /** Kept for API compatibility; ignored. */\n  optics?: LayerOptics\n  class?: string\n  style?: string\n  [key: string]: unknown\n}\n\nlet {\n  children,\n  material = 'clear',\n  tint,\n  blur = 10,\n  live = false,\n  optics,\n  class: className = '',\n  style,\n  ...rest\n}: CardProps = $props()\n\nconst hasOwnCorners = $derived(/(^|\\s)!?rounded-/.test(className))\n$effect(() => {\n  void tint\n  void blur\n  void live\n  void optics\n})\n</script>\n\n<div\n  data-glass-host=\"\"\n  data-material={material}\n  class=\"lg-card {material === 'clear' ? 'lg-glass-fallback' : ''} {hasOwnCorners ? '' : 'lg-card--round'} {className}\"\n  {style}\n  {...rest}\n>\n  <!-- The surface layer must be the host's first child. -->\n  <Layer {material} swell={false} />\n  {@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "facundia/Card.svelte"
+		},
+		{
+			"content": "import '../styles.css'\n\nexport {\n  default as Card,\n  type CardProps,\n} from '../Card.svelte'\n",
+			"type": "registry:file",
+			"target": "facundia/card/index.ts"
+		}
+	]
+}

@@ -1,0 +1,238 @@
+[
+	{
+		"name": "facundia",
+		"title": "Facundia core",
+		"type": "registry:ui",
+		"description": "Shared styles, tokens, context, engine and popup primitives for Facundia components. Importing it also loads styles.css.",
+		"registryDependencies": [],
+		"relativeUrl": "facundia.json"
+	},
+	{
+		"name": "button",
+		"title": "Button",
+		"type": "registry:ui",
+		"description": "Solid tonal button with state-layer hover, press scale and optional async pending state.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "button.json"
+	},
+	{
+		"name": "action-button",
+		"title": "Action Button",
+		"type": "registry:ui",
+		"description": "One async action with quick label and icon transitions between idle, pending, success and error.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "action-button.json"
+	},
+	{
+		"name": "tabs",
+		"title": "Tabs",
+		"type": "registry:ui",
+		"description": "Segmented control whose selection pill glides between tabs; supports click, keyboard and drag-scrubbing.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "tabs.json"
+	},
+	{
+		"name": "badge",
+		"title": "Badge",
+		"type": "registry:ui",
+		"description": "Small static tonal pill with a word and a dot.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "badge.json"
+	},
+	{
+		"name": "slide-to-confirm",
+		"title": "Slide to Confirm",
+		"type": "registry:ui",
+		"description": "Drag or keyboard slide-to-confirm control with a quiet idle-label glint and drawn check.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "slide-to-confirm.json"
+	},
+	{
+		"name": "card",
+		"title": "Card",
+		"type": "registry:ui",
+		"description": "Elevated card with a restrained frosted surface, hairline border and gentle shadow.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "card.json"
+	},
+	{
+		"name": "range-slider",
+		"title": "Slider",
+		"type": "registry:ui",
+		"description": "Native range input with a solid filled track and a circular thumb that tracks the pointer 1:1.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "range-slider.json"
+	},
+	{
+		"name": "switch",
+		"title": "Switch",
+		"type": "registry:ui",
+		"description": "On/off toggle with a tonal track and a knob that stretches slightly on press.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "switch.json"
+	},
+	{
+		"name": "checkbox",
+		"title": "Checkbox",
+		"type": "registry:ui",
+		"description": "Checkbox with a solid accent fill and a white check mark that draws itself in.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "checkbox.json"
+	},
+	{
+		"name": "select",
+		"title": "Select",
+		"type": "registry:ui",
+		"description": "Select with a frosted listbox; click it or press the trigger and drag down to an option.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "select.json"
+	},
+	{
+		"name": "button-group",
+		"title": "Button Group",
+		"type": "registry:ui",
+		"description": "Compact segmented toolbar with roving tabindex and icon tooltips that never shift layout.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "button-group.json"
+	},
+	{
+		"name": "dropdown-menu",
+		"title": "Dropdown Menu",
+		"type": "registry:ui",
+		"description": "Action menu with shortcuts, separators and destructive states on a frosted popup surface.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "dropdown-menu.json"
+	},
+	{
+		"name": "popover",
+		"title": "Popover",
+		"type": "registry:ui",
+		"description": "Small frosted surface anchored to its trigger with origin-aware scale/fade motion.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "popover.json"
+	},
+	{
+		"name": "menu",
+		"title": "Menu",
+		"type": "registry:ui",
+		"description": "Action menu with shortcuts, separators and destructive states; popup or standalone.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "menu.json"
+	},
+	{
+		"name": "search",
+		"title": "Search",
+		"type": "registry:ui",
+		"description": "Search combobox with optional layer buttons and a frosted result panel.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "search.json"
+	},
+	{
+		"name": "input",
+		"title": "Input",
+		"type": "registry:ui",
+		"description": "Flat text field with clear button and inline error message.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "input.json"
+	},
+	{
+		"name": "dialog",
+		"title": "Dialog",
+		"type": "registry:ui",
+		"description": "Modal/alertdialog pane on a frosted surface with focus trapping and return.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "dialog.json"
+	},
+	{
+		"name": "accordion",
+		"title": "Accordion",
+		"type": "registry:ui",
+		"description": "Collapsible rows with a 200 ms grid height transition and rotating chevron.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "accordion.json"
+	},
+	{
+		"name": "toast",
+		"title": "Toast",
+		"type": "registry:ui",
+		"description": "Frosted toast stack and toast helper with action, cancel and promise toasts.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "toast.json"
+	},
+	{
+		"name": "date-reel",
+		"title": "Date Reel",
+		"type": "registry:ui",
+		"description": "Date and time scroll-wheel picker with typing, keyboard and form support.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "date-reel.json"
+	},
+	{
+		"name": "carousel",
+		"title": "Carousel",
+		"type": "registry:ui",
+		"description": "Drag carousel with a 260 ms ease-out slide, soft edge fades and keyboard dots.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "carousel.json"
+	},
+	{
+		"name": "counter",
+		"title": "Counter",
+		"type": "registry:ui",
+		"description": "Formatted number with tabular figures and a 180 ms settle on value change.",
+		"registryDependencies": [
+			"local:facundia"
+		],
+		"relativeUrl": "counter.json"
+	},
+	{
+		"name": "facundia-all",
+		"title": "Facundia (complete)",
+		"type": "registry:ui",
+		"description": "Every Facundia component plus shared styles and helpers in one install, under $lib/components/ui/facundia.",
+		"registryDependencies": [],
+		"relativeUrl": "facundia-all.json"
+	}
+]
