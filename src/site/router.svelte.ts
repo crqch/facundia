@@ -44,12 +44,19 @@ class RouterStore {
     this.hash = url.hash
     if (options.keepScroll) return
     if (url.hash) {
-      // Let the new page render before looking for the heading.
-      requestAnimationFrame(() => {
-        const el = document.getElementById(decodeURIComponent(url.hash.slice(1)))
-        if (el) el.scrollIntoView({ block: 'start' })
+      const id = decodeURIComponent(url.hash.slice(1))
+      let attempts = 0
+      // The docs page loads lazily, so retry briefly until the anchor exists.
+      const scrollToHash = () => {
+        const el = document.getElementById(id)
+        if (el) {
+          el.scrollIntoView({ block: 'start' })
+          return
+        }
+        if (attempts++ < 90) requestAnimationFrame(scrollToHash)
         else window.scrollTo({ top: 0 })
-      })
+      }
+      requestAnimationFrame(scrollToHash)
       return
     }
     if (same) return
