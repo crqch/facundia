@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <title>Facundia · eloquent Svelte 5 components, fluent motion</title>
+    <meta
+      name="description"
+      content="Facundia is a Svelte 5 UI kit between Material structure and Apple-style material: tonal controls with gradient rims, restrained frosted surfaces and fluent CSS motion, distributed as a shadcn-svelte registry."
+    />
+    <meta property="og:site_name" content="Facundia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Facundia · eloquent Svelte 5 components, fluent motion" />
+    <meta
+      property="og:description"
+      content="Svelte 5 UI components between Material structure and Apple-style material, distributed as a shadcn-svelte registry. Solid tonal controls, restrained frosted surfaces and fluent CSS motion."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('lg-theme')
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var theme = dark ? 'dark' : 'light'
+          var root = document.documentElement
+          root.setAttribute('data-theme', theme)
+          root.setAttribute('data-glass-tone', theme)
+          root.style.colorScheme = theme
+          var bar = theme === 'dark' ? '#070b14' : '#f3f6fb'
+          var metas = document.querySelectorAll('meta[name="theme-color"]')
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', bar)
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
