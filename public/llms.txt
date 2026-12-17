@@ -1,0 +1,121 @@
+# Facundia
+
+> Svelte 5 UI components between Material structure and Apple-style material, distributed as a
+> shadcn-svelte registry. Tonal controls, restrained frosted surfaces, purposeful CSS motion.
+
+- Version: 0.1.0-beta
+- Docs: /docs
+- Registry index: /r/index.json (one `/r/<item>.json` per component)
+- GitHub: https://github.com/crqch/facundia
+- License: MIT
+
+## Requirements (shadcn-svelte)
+
+- Svelte 5 and Tailwind CSS v4 in a project initialized with `npx shadcn-svelte@latest init`.
+- `components.json` at the project root with `tailwind.css`, `tailwind.baseColor`,
+  `typescript` and `aliases` (`components`, `ui`, `utils`, `hooks`, `lib`).
+- Path aliases in `tsconfig.json`/`jsconfig.json` and `svelte.config.js`.
+- The shadcn-svelte CLI fetches registry items and writes files relative to the `ui` alias.
+  Components install into `<ui>/facundia/` (default `$lib/components/ui/facundia/`) with no extra
+  runtime dependencies. Tailwind is optional for styling them; they ship plain Svelte + CSS.
+
+## Install
+
+The docs site serves the generated registry at `/r`. Use your docs origin (for local dev:
+`http://localhost:5173/r`):
+
+```bash
+# every component + shared core + styles.css
+npx shadcn-svelte@latest add <docs-origin>/r/facundia-all.json
+
+# one component (installs the shared `facundia` core automatically)
+npx shadcn-svelte@latest add <docs-origin>/r/button.json
+```
+
+Installed layout under `$lib/components/ui/facundia/`:
+
+- shared files at the root: `styles.css`, `Layer.svelte`, `engine.ts`, context files,
+  popup primitives, `index.ts`
+- one folder per component: `button/index.ts`, `tabs/index.ts`, `select/index.ts`, …
+- component source files at the root (`Button.svelte`, `Tabs.svelte`, …)
+
+Each component index imports `../styles.css` and exports its generic component name:
+
+```svelte
+<script lang="ts">
+  import { Tabs } from '$lib/components/ui/facundia/tabs'
+  import { Button } from '$lib/components/ui/facundia/button'
+
+  let view = $state('week')
+</script>
+
+<Tabs
+  aria-label="View"
+  bind:value={view}
+  options={[
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+  ]}
+/>
+<Button style="background: #0ea5e9; color: #fff">Save</Button>
+```
+
+## Registry items
+
+Core and item export paths (import from `$lib/components/ui/facundia/<item>`):
+
+- core `facundia` (`$lib/components/ui/facundia`): `Layer`, `Swap`, `Reveal`, `Lens`,
+  `PopupAnchor`, `PopupSurface`, `PopupText`, `createPopup`, `followSurface`, `getTempo`,
+  `setTempo`, `QUICK`, gather no-ops, shared types. Imports `./styles.css`.
+- `button`: `Button`, `ButtonProps`, `ButtonSize`.
+- `action-button`: `ActionButton`, `ActionButtonProps`, `ActionButtonSize`, `ActionState`.
+- `tabs`: `Tabs`, `TabOption`, `TabsProps`.
+- `badge`: `Badge`, `BadgeProps`.
+- `slide-to-confirm`: `SlideToConfirm`, `SlideSize`, `SlideState`, `SlideToConfirmProps`.
+- `card`: `Card`, `CardProps`.
+- `range-slider`: `RangeSlider`, `RangeSliderProps`, `RangeSliderSize`.
+- `switch`: `Switch`, `SwitchLabelSide`, `SwitchProps`, `SwitchSize`.
+- `checkbox`: `Checkbox`, `CheckboxProps`, `CheckboxShape`, `CheckboxSize`.
+- `select`: `Select`, `SelectOption`, `SelectProps`.
+- `button-group`: `ButtonGroup`, `ButtonGroupProps`, `ButtonGroupOrientation`, `ButtonGroupSize`,
+  `ButtonGroupItem`, `ButtonGroupItemProps`, `ButtonGroupSeparator`, `ButtonGroupSeparatorProps`,
+  `ButtonGroupText`, `ButtonGroupTextProps`.
+- `dropdown-menu`: `DropdownMenu`, `DropdownMenuEntry`, `DropdownMenuGroup`, `DropdownMenuItem`,
+  `DropdownMenuProps`.
+- `popover`: `Popover`, `PopoverProps`, `PopoverClose`, `PopoverCloseProps`.
+- `menu`: `Menu`, `MenuItem`, `MenuProps`.
+- `search`: `Search`, `SEARCH`, `SEARCH_QUICK`, `SearchItem`, `SearchLayer`, `SearchOption`,
+  `SearchProps`.
+- `input`: `Input`, `INPUT_ERROR`, `INPUT_SHAKE`, `InputProps`, `InputSize`.
+- `dialog`: `Dialog`, `DialogProps`, `DialogRole`, `DialogClose`, `DialogCloseProps`.
+- `accordion`: `Accordion`, `AccordionItem`, `AccordionProps`, `AccordionVariant`.
+- `toast`: `Toaster`, `ToasterProps`, `toast`, `toastStore`, and the toast types.
+- `date-reel`: `DateReel`, `DateReelProps`, `DateReelController`, `createDateReelController`,
+  `DATE_REEL`, `DateMatchers`, and the date types.
+- `carousel`: `Carousel`, `CarouselProps`, `CarouselOrientation`, `CarouselSlide`, `CarouselBend`,
+  `CarouselFade`, `CAROUSEL`.
+- `counter`: `Counter`, `CounterProps`, `REEL`.
+- `facundia-all`: every component plus the shared core in one install.
+
+## Materials, dark mode and motion
+
+- Controls use soft gradient fills, luminous gradient rims, soft shadows and hover/press state layers.
+- Elevated surfaces (cards, dialogs, popovers, menus, selects, toasts) use restrained
+  `backdrop-filter` behind `@supports` with `prefers-reduced-transparency` and
+  `[data-ui-lite]` solid fallbacks.
+- Dark mode follows shadcn-svelte's `.dark` class on `<html>`, plus `data-theme="dark"` and
+  `prefers-color-scheme`. Override `--ui-*` variables in app CSS to tune tokens.
+- Motion is 120–260 ms strong ease-out: sliding tab pill (200 ms), scrubbed tab drag,
+  drag-select in Select, popup scale/fade (170–180 ms in, 120–130 ms out), dialog (220 ms in),
+  toast fly/flip (180 ms), drawn check (160 ms), slider thumb/fill (120 ms), switch knob
+  (200 ms), idle-label glint on Slide to Confirm (hidden when dragging or with reduced motion).
+  `prefers-reduced-motion` removes movement and keeps opacity/colour feedback.
+- Short CSS transitions only: no fullscreen ripples or page sweeps. Gather helpers are no-ops.
+
+## Docs
+
+- `/docs`: Introduction and component index
+- `/docs/installation`: shadcn-svelte prerequisites, components.json, CLI commands
+- `/docs/layout`: rules for a tidy screen
+- `/docs/ai`: this file and prompting tips
+- `/docs/<component>`: `/docs/button`, `/docs/tabs`, … one page per component
