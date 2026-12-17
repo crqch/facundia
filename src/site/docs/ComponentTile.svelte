@@ -48,7 +48,7 @@
 </script>
 
 <article class="tile" class:wide>
-  <div class="tile-stage luminous" class:wide-stage={wide} bind:this={stageEl} data-slug={page.slug}>
+  <div class="tile-stage" class:wide-stage={wide} bind:this={stageEl} data-slug={page.slug}>
     {#if shown && loaded}
       {@const Demo = loaded}
       <Demo />

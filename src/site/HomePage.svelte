@@ -506,11 +506,6 @@
     border-radius: 32px;
     padding: 2.25rem 1.35rem;
     background-color: var(--surface);
-    background-image:
-      radial-gradient(44% 46% at 84% 16%, var(--glow-blue), transparent 72%),
-      radial-gradient(42% 44% at 14% 80%, var(--glow-violet), transparent 72%),
-      radial-gradient(34% 38% at 80% 88%, var(--glow-peach), transparent 74%),
-      linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 48%, transparent), transparent 46%);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
       0 0 0 1px var(--glass-outline),
@@ -927,9 +922,7 @@
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 22px;
-    background:
-      radial-gradient(120% 120% at 100% 0%, rgb(92 151 255 / 0.24), transparent 55%),
-      linear-gradient(180deg, #111a2c, #0a101d);
+    background: linear-gradient(180deg, #111a2c, #0a101d);
     color: #eaf1ff;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.16),

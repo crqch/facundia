@@ -67,7 +67,7 @@
     class="preview-panel"
     hidden={tab !== 'preview'}
   >
-    <div class="stage luminous">
+    <div class="stage">
       {#if loaded}
         {@const Demo = loaded}
         <Demo />
