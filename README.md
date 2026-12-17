@@ -1,5 +1,7 @@
 # Facundia
 
+![Facundia components in action](assets/demo.gif)
+
 Source: [github.com/crqch/facundia](https://github.com/crqch/facundia) · Current release: **0.1.0-beta**
 
 A fast, tidy Svelte 5 UI kit between **Material structure** and **Apple-style material**,
