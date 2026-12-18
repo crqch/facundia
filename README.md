@@ -2,7 +2,7 @@
 
 <a href="https://facundia.crqch.dev/"><img src="assets/demo.gif" alt="Facundia components in action" /></a>
 
-Demo website: [facundia.crqch.dev](https://facundia.crqch.dev/) · Source: [github.com/crqch/facundia](https://github.com/crqch/facundia) · Current release: **0.1.0-beta**
+Demo website: [facundia.crqch.dev](https://facundia.crqch.dev/) · Current release: **0.1.0-beta**
 
 A fast, tidy Svelte 5 UI kit between **Material structure** and **Apple-style material**,
 distributed as a **shadcn-svelte registry** instead of a separate npm package. Add the
